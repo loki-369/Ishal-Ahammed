@@ -78,7 +78,18 @@ h2{font-size:clamp(1.75rem,3.6vw,2.4rem);letter-spacing:-.03em;line-height:1.12;
 .body p{margin:0 0 12px}
 .lk{font:500 .82rem "IBM Plex Mono",monospace}
 .lk a{margin-right:18px}
-@media (max-width:640px){.p summary{grid-template-columns:1.9em 1fr 1.2em;gap:12px}.tags{display:none}.body{padding-left:calc(1.9em + 12px)}.aside{display:block;margin:4px 0 0}}
+.p-feat summary h3{font-weight:700}
+.collab{display:inline-block;margin:0 0 10px;padding:3px 9px;border:1px solid var(--red);border-radius:999px;font:500 .7rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.04em;color:var(--red);text-transform:uppercase}
+.p-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px;margin:14px 0 16px;padding:12px 0;border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule)}
+.p-meta div{min-width:0}
+.p-meta dt{font:400 .7rem "IBM Plex Mono",monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.p-meta dd{margin:2px 0 0;font-size:.9rem;font-weight:500}
+.p-shot{display:block;margin:14px 0 16px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--card);text-decoration:none;transition:transform .25s,border-color .25s}
+.p-shot:hover{transform:translateY(-2px);border-color:var(--red)}
+.p-shot-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 12px;border-bottom:1px solid var(--rule);font:400 .72rem "IBM Plex Mono",monospace;color:var(--mut)}
+.p-shot-bar strong{color:var(--ink);font-weight:500}
+.p-shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+@media (max-width:640px){.p summary{grid-template-columns:1.9em 1fr 1.2em;gap:12px}.tags{display:none}.body{padding-left:calc(1.9em + 12px)}.aside{display:block;margin:4px 0 0}.p-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* google business profiles */
 .gb{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:6px}
@@ -235,24 +246,37 @@ html,body{max-width:100%;overflow-x:clip}.wrap{width:100%;padding-left:max(var(-
   <div class="flt" role="group" aria-label="Filter projects">
     <button type="button" data-k="all" aria-pressed="true">all</button><button type="button" data-k="web" aria-pressed="false">web</button><button type="button" data-k="mobile" aria-pressed="false">mobile</button><button type="button" data-k="ai" aria-pressed="false">ai</button>
     <span class="flt-tools"><button type="button" class="flt-action" id="shuffle-work" title="Shuffle projects (R)">shuffle ↻</button><button type="button" class="flt-action" id="toggle-work" title="Open or close visible projects (E)">open all +</button></span>
-    <span class="cnt mono" id="cnt">8 projects</span><span class="sr-only" id="work-status" aria-live="polite"></span></div>
+    <span class="cnt mono" id="cnt">9 projects</span><span class="sr-only" id="work-status" aria-live="polite"></span></div>
   <p class="project-hint"><span>pick one to read the short story</span><span>click the same title again to close it</span></p>
   <div class="list">
-    <details class="p" data-k="web"><summary><span class="n">01</span><span><h3>Fuel Calculator</h3><span class="aside">← friends use this one</span><span class="one">Works out fuel costs fast.</span></span><span class="tags">web app</span><span class="pm" aria-hidden="true">+</span></summary>
+    <details class="p p-feat" data-k="web" open><summary><span class="n">01</span><span><h3>INSIGHT International Conference</h3><span class="aside">3.0 → 4.0 → 5.0</span><span class="one">INSIGHT 3.0 — 5.0 · MES Keveeyam College · Website Developer</span></span><span class="tags">web · 3 editions</span><span class="pm" aria-hidden="true">+</span></summary>
+      <div class="body"><span class="collab">Three-Year Collaboration</span><p>A three-year journey developing the official digital presence of an international academic conference, evolving its website across three consecutive editions.</p>
+        <dl class="p-meta">
+          <div><dt>Role</dt><dd>Website Developer</dd></div>
+          <div><dt>Duration</dt><dd>Three consecutive editions</dd></div>
+          <div><dt>Organisation</dt><dd>MES Keveeyam College</dd></div>
+          <div><dt>Category</dt><dd>Web Development</dd></div>
+        </dl>
+        <a class="p-shot" href="insight.html" aria-label="Open INSIGHT International Conference case study">
+          <div class="p-shot-bar"><span><strong>INSIGHT 5.0</strong> · latest edition</span><span>case study →</span></div>
+          <img src="assets/insight/insight-5-hero.png" alt="INSIGHT 5.0 International Conference official website hero preview" loading="lazy" width="1440" height="900">
+        </a>
+        <p class="lk"><a href="insight.html">read case study →</a><a href="https://insight-2027.meskeveeyamcollege.ac.in/" target="_blank" rel="noopener">live website (5.0) ↗</a></p></div></details>
+    <details class="p" data-k="web"><summary><span class="n">02</span><span><h3>Fuel Calculator</h3><span class="aside">← friends use this one</span><span class="one">Works out fuel costs fast.</span></span><span class="tags">web app</span><span class="pm" aria-hidden="true">+</span></summary>
       <div class="body"><p>I built it for myself first. Then friends started using it, and most of the features since then came from their suggestions.</p><p class="lk"><a href="https://fuel-calculator-rust.vercel.app/" target="_blank" rel="noopener">live ↗</a><a href="https://github.com/loki-369/fuel-calculator" target="_blank" rel="noopener">code ↗</a></p></div></details>
-    <details class="p" data-k="web"><summary><span class="n">02</span><span><h3>InnoFesta</h3><span class="aside">harry potter themed!</span><span class="one">The website for our all-Kerala IEDC college event.</span></span><span class="tags">event site</span><span class="pm" aria-hidden="true">+</span></summary>
+    <details class="p" data-k="web"><summary><span class="n">03</span><span><h3>InnoFesta</h3><span class="aside">harry potter themed!</span><span class="one">The website for our all-Kerala IEDC college event.</span></span><span class="tags">event site</span><span class="pm" aria-hidden="true">+</span></summary>
       <div class="body"><p>It was a week-long event, so the site had to stand out. I gave it a full Harry Potter theme. It helped the event impress sponsors and got shared around campus.</p><p class="lk"><a href="https://innofesta-2026.vercel.app/" target="_blank" rel="noopener">live ↗</a><a href="https://github.com/loki-369/innofesta-2025/tree/main/pnnofiesta" target="_blank" rel="noopener">code ↗</a></p></div></details>
-    <details class="p" data-k="web mobile"><summary><span class="n">03</span><span><h3>TrueFund</h3><span class="aside">final-year project</span><span class="one">A donation box where anyone can see where the money goes.</span></span><span class="tags">dashboard</span><span class="pm" aria-hidden="true">+</span></summary>
+    <details class="p" data-k="web mobile"><summary><span class="n">04</span><span><h3>TrueFund</h3><span class="aside">final-year project</span><span class="one">A donation box where anyone can see where the money goes.</span></span><span class="tags">dashboard</span><span class="pm" aria-hidden="true">+</span></summary>
       <div class="body"><p>It takes cash and UPI and shows everything on a public dashboard. Admins have their own controls, and every withdrawal is logged. There's an Android concept too. It's still a prototype.</p><p class="lk"><a href="https://truefund.vercel.app/" target="_blank" rel="noopener">live ↗</a><a href="https://github.com/loki-369/TRUEFUND" target="_blank" rel="noopener">code ↗</a></p></div></details>
-    <details class="p" data-k="web"><summary><span class="n">04</span><span><h3>OrmaPrint</h3><span class="one">Printable Polaroid sheets in a few seconds.</span></span><span class="tags">web tool</span><span class="pm" aria-hidden="true">+</span></summary>
+    <details class="p" data-k="web"><summary><span class="n">05</span><span><h3>OrmaPrint</h3><span class="one">Printable Polaroid sheets in a few seconds.</span></span><span class="tags">web tool</span><span class="pm" aria-hidden="true">+</span></summary>
       <div class="body"><p>For college events I used to lay out Polaroid prints by hand in Photoshop, and it took ages. This tool does the whole thing for me now.</p><p class="lk"><a href="https://ormaprint.vercel.app/" target="_blank" rel="noopener">live ↗</a><a href="https://github.com/loki-369/Polaroid_generator" target="_blank" rel="noopener">code ↗</a></p></div></details>
-    <details class="p" data-k="mobile ai"><summary><span class="n">05</span><span><h3>OrmaVault AI</h3><span class="one">A memory assistant for everything I save.</span></span><span class="tags">flutter · rag</span><span class="pm" aria-hidden="true">+</span></summary>
+    <details class="p" data-k="mobile ai"><summary><span class="n">06</span><span><h3>OrmaVault AI</h3><span class="one">A memory assistant for everything I save.</span></span><span class="tags">flutter · rag</span><span class="pm" aria-hidden="true">+</span></summary>
       <div class="body"><p>It stores documents, notes, screenshots and links. You can find any of them by asking in plain words, or chat with them using RAG.</p><p class="lk"><a href="https://github.com/loki-369/OrmaVault-Ai" target="_blank" rel="noopener">code ↗</a></p></div></details>
-    <details class="p" data-k="mobile ai"><summary><span class="n">06</span><span><h3>Unify</h3><span class="one">A Flutter app for everyday family life.</span></span><span class="tags">android · gemini</span><span class="pm" aria-hidden="true">+</span></summary>
+    <details class="p" data-k="mobile ai"><summary><span class="n">07</span><span><h3>Unify</h3><span class="one">A Flutter app for everyday family life.</span></span><span class="tags">android · gemini</span><span class="pm" aria-hidden="true">+</span></summary>
       <div class="body"><p>It plans diets with Gemini, keeps the family in sync live through Firestore, counts steps and has an emergency SOS button.</p><p class="lk"><a href="https://github.com/loki-369/Unify-app" target="_blank" rel="noopener">code ↗</a></p></div></details>
-    <details class="p" data-k="web mobile"><summary><span class="n">07</span><span><h3>PowerGuard</h3><span class="one">Energy monitoring for each appliance.</span></span><span class="tags">react · react native</span><span class="pm" aria-hidden="true">+</span></summary>
+    <details class="p" data-k="web mobile"><summary><span class="n">08</span><span><h3>PowerGuard</h3><span class="one">Energy monitoring for each appliance.</span></span><span class="tags">react · react native</span><span class="pm" aria-hidden="true">+</span></summary>
       <div class="body"><p>It's a React dashboard with a React Native app. It shows live simulated current, telemetry for each appliance and alerts when something looks off.</p><p class="lk"><a href="https://github.com/loki-369/Power-Guard" target="_blank" rel="noopener">code ↗</a></p></div></details>
-    <details class="p" data-k="mobile"><summary><span class="n">08</span><span><h3>Offline Attendance</h3><span class="one">Attendance that works with no signal.</span></span><span class="tags">kotlin · room</span><span class="pm" aria-hidden="true">+</span></summary>
+    <details class="p" data-k="mobile"><summary><span class="n">09</span><span><h3>Offline Attendance</h3><span class="one">Attendance that works with no signal.</span></span><span class="tags">kotlin · room</span><span class="pm" aria-hidden="true">+</span></summary>
       <div class="body"><p>It's a Kotlin app built with Room and MVVM. You check in by GPS or manually, it works out travel and overtime, and it exports everything to CSV.</p><p class="lk"><a href="https://github.com/loki-369/Offline-attendance#offline-attendance-management-app" target="_blank" rel="noopener">code ↗</a></p></div></details>
   </div>
 </section>
