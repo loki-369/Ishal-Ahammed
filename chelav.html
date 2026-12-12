@@ -41,7 +41,8 @@ h1,h2,h3,.me{font-family:"Newsreader",Georgia,serif;font-weight:400}
 .top nav a{text-decoration:none;color:var(--mut);white-space:nowrap}.top nav a:hover{color:var(--ink)}
 #tg{font:500 .78rem "IBM Plex Mono",ui-monospace,monospace;background:none;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}
 #tg:hover{border-color:var(--ink)}
-@media (max-width:560px){.top nav a[href="#workflow"],.top nav a[href="#stack"]{display:none}}
+@media (max-width:600px){.top nav a[href="#workflow"],.top nav a[href="#showcase"],.top nav a[href="#stack"]{display:none}}
+@media (max-width:420px){.top{gap:10px}.me{font-size:.94rem}.top nav{gap:12px;font-size:.88rem}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border-radius:0;background:var(--ink);color:var(--bg);font:500 .92rem "IBM Plex Mono",ui-monospace,monospace;text-decoration:none;box-shadow:3px 3px 0 var(--fin);transition:transform .2s,box-shadow .2s}
@@ -131,7 +132,7 @@ h2{font-size:clamp(1.7rem,3.6vw,2.45rem);letter-spacing:-.03em;line-height:1.1;m
 .slot-top strong{font-size:1.02rem;font-family:"Newsreader",Georgia,serif}
 .slot-badge{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .slot p{margin:0;font-size:.91rem;color:var(--mut)}
-.slot code{font-size:.78rem;color:var(--fin);word-break:break-all}
+.slot-meta{font:400 .76rem "IBM Plex Mono",ui-monospace,monospace;color:var(--fin)}
 @media (max-width:740px){.shots,.slots{grid-template-columns:1fr}.slot.lead{grid-column:auto}}
 
 /* E. decisions */
@@ -327,42 +328,42 @@ dialog.lb button{position:fixed;top:14px;right:14px;background:#f0eee9;color:#0b
     </figure>
   </div>
 
-  <p class="gal-label reveal">Authenticated Workspace Screen Slots (drop real PNG/WebP captures to populate)</p>
+  <p class="gal-label reveal">Private Workspace Modules (Protected Behind Sign-In)</p>
   <div class="slots">
-    <div class="slot lead reveal" role="img" aria-label="Placeholder for CHELAV Main Dashboard screenshot">
-      <div class="slot-top"><strong>01 · Main Dashboard</strong><span class="slot-badge">Auth-gated slot</span></div>
+    <div class="slot lead reveal" data-slot="assets/chelav/chelav-dashboard.png" role="img" aria-label="CHELAV Main Dashboard overview">
+      <div class="slot-top"><strong>01 · Main Dashboard</strong><span class="slot-badge">Private view</span></div>
       <p>Combined personal finance overview, balances, and recent activity.</p>
-      <code>assets/chelav/chelav-dashboard.png</code>
+      <span class="slot-meta">Protected behind authentication · live preview coming soon</span>
     </div>
-    <div class="slot reveal" role="img" aria-label="Placeholder for Bank Account Overview screenshot">
-      <div class="slot-top"><strong>02 · Bank Account Overview</strong><span class="slot-badge">Auth-gated slot</span></div>
+    <div class="slot reveal" data-slot="assets/chelav/chelav-accounts.png" role="img" aria-label="CHELAV Bank Account Overview">
+      <div class="slot-top"><strong>02 · Bank Account Overview</strong><span class="slot-badge">Private view</span></div>
       <p>Separate account visibility for Indian Bank and Canara Bank alongside inter-account transfers.</p>
-      <code>assets/chelav/chelav-accounts.png</code>
+      <span class="slot-meta">Protected behind authentication · live preview coming soon</span>
     </div>
-    <div class="slot reveal" role="img" aria-label="Placeholder for Statement Import screenshot">
-      <div class="slot-top"><strong>03 · Statement Import (PDF / XLSX / CSV)</strong><span class="slot-badge">Auth-gated slot</span></div>
+    <div class="slot reveal" data-slot="assets/chelav/chelav-import.png" role="img" aria-label="CHELAV Statement Import workflow">
+      <div class="slot-top"><strong>03 · Statement Import (PDF / XLSX / CSV)</strong><span class="slot-badge">Private view</span></div>
       <p>Upload and parsing flow for Indian Bank and Canara Bank statements.</p>
-      <code>assets/chelav/chelav-import.png</code>
+      <span class="slot-meta">Protected behind authentication · live preview coming soon</span>
     </div>
-    <div class="slot reveal" role="img" aria-label="Placeholder for Transaction History screenshot">
-      <div class="slot-top"><strong>04 · Transaction History</strong><span class="slot-badge">Auth-gated slot</span></div>
+    <div class="slot reveal" data-slot="assets/chelav/chelav-transactions.png" role="img" aria-label="CHELAV Transaction History">
+      <div class="slot-top"><strong>04 · Transaction History</strong><span class="slot-badge">Private view</span></div>
       <p>Structured, searchable transaction feed extracted from bank statements.</p>
-      <code>assets/chelav/chelav-transactions.png</code>
+      <span class="slot-meta">Protected behind authentication · live preview coming soon</span>
     </div>
-    <div class="slot reveal" role="img" aria-label="Placeholder for Expense Categorisation screenshot">
-      <div class="slot-top"><strong>05 · Expense Categorisation</strong><span class="slot-badge">Auth-gated slot</span></div>
+    <div class="slot reveal" data-slot="assets/chelav/chelav-categories.png" role="img" aria-label="CHELAV Expense Categorisation">
+      <div class="slot-top"><strong>05 · Expense Categorisation</strong><span class="slot-badge">Private view</span></div>
       <p>Category tagging and grouping to reveal everyday spending patterns.</p>
-      <code>assets/chelav/chelav-categories.png</code>
+      <span class="slot-meta">Protected behind authentication · live preview coming soon</span>
     </div>
-    <div class="slot reveal" role="img" aria-label="Placeholder for Financial Analytics screenshot">
-      <div class="slot-top"><strong>06 · Financial Analytics</strong><span class="slot-badge">Auth-gated slot</span></div>
+    <div class="slot reveal" data-slot="assets/chelav/chelav-analytics.png" role="img" aria-label="CHELAV Financial Analytics">
+      <div class="slot-top"><strong>06 · Financial Analytics</strong><span class="slot-badge">Private view</span></div>
       <p>Individual account analysis, opening/closing balance visibility, and category breakdowns.</p>
-      <code>assets/chelav/chelav-analytics.png</code>
+      <span class="slot-meta">Protected behind authentication · live preview coming soon</span>
     </div>
-    <div class="slot lead reveal" role="img" aria-label="Placeholder for Record Comparison and Duplicate Handling screenshot">
-      <div class="slot-top"><strong>07 · Record Comparison &amp; Duplicate Handling</strong><span class="slot-badge">Auth-gated slot</span></div>
+    <div class="slot lead reveal" data-slot="assets/chelav/chelav-comparison.png" role="img" aria-label="CHELAV Record Comparison and Duplicate Handling">
+      <div class="slot-top"><strong>07 · Record Comparison &amp; Duplicate Handling</strong><span class="slot-badge">Private view</span></div>
       <p>Comparing imported bank records against Money Manager entries and handling overlapping statement imports.</p>
-      <code>assets/chelav/chelav-comparison.png</code>
+      <span class="slot-meta">Protected behind authentication · live preview coming soon</span>
     </div>
   </div>
 </div></section>
