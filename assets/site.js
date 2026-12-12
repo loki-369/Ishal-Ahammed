@@ -43,7 +43,7 @@ objs.forEach(o=>{
 });
 
 /* ---------- chapter four: the exhibition (filter, shuffle, open all, R/E keys — all kept) ---------- */
-const workList=$('.list'),fx=$('.fx'),cnt=$('#cnt');
+const workList=$('.list'),plates=$('.plates'),fx=$('.fx'),plate=$('.plate'),cnt=$('#cnt');
 const shuffleButton=$('#shuffle-work'),toggleButton=$('#toggle-work'),workStatus=$('#work-status');
 
 $$('.flt button[data-k]').forEach(b=>b.onclick=()=>{
@@ -51,7 +51,11 @@ $$('.flt button[data-k]').forEach(b=>b.onclick=()=>{
   const k=b.dataset.k;let n=0;
   $$('.p').forEach(p=>{const on=k==='all'||p.dataset.k.split(' ').includes(k);p.hidden=!on;if(on)n++});
   cnt.textContent=n+(n===1?' project':' projects');
-  if(fx)fx.hidden=!(k==='all'||fx.dataset.k.split(' ').includes(k));
+  const fxOn=!fx||k==='all'||(fx.dataset.k||'').split(' ').includes(k);
+  const plOn=!plate||k==='all'||(plate.dataset.k||'').split(' ').includes(k);
+  if(fx)fx.hidden=!fxOn;
+  if(plate)plate.hidden=!plOn;
+  if(plates)plates.hidden=!(fxOn||plOn);
   emit('filter',{k,n})
   setTimeout(updateToggleLabel);
 });
