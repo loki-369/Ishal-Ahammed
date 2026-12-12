@@ -30,25 +30,21 @@ if(calm||!('IntersectionObserver' in window))$$('.reveal').forEach(e=>e.classLis
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px'});
   $$('.reveal').forEach((e,i)=>{if(e.closest('.talk'))e.style.transitionDelay=(i%4)*90+'ms';io.observe(e)})}
 
-/* ---------- speech helper: swap a bubble's text with a small fade ---------- */
-function say(el,html){if(!el)return;if(calm){el.innerHTML=html;return}el.classList.add('swap');clearTimeout(el._t);el._t=setTimeout(()=>{el.innerHTML=html;el.classList.remove('swap')},180)}
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- the page tells the character what happened; assets/character.js decides how he reacts ---------- */
+const emit=(name,detail={})=>document.dispatchEvent(new CustomEvent('ishal:'+name,{detail}));
 
 /* ---------- chapter three: the shelf of interests ---------- */
 const objs=$$('.obj'),intSay=$('#int-say');
 objs.forEach(o=>{
-  const pick=()=>{objs.forEach(x=>x.setAttribute('aria-pressed',x===o));say(intSay,'<b>'+esc(o.dataset.title)+'</b>'+esc(o.dataset.say))};
-  o.addEventListener('click',pick);
-  o.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)pick()});
-  o.addEventListener('focus',pick);
+  const pick=how=>{if(o.getAttribute('aria-pressed')==='true'&&how!=='click')return;objs.forEach(x=>x.setAttribute('aria-pressed',x===o));emit('interest',{title:o.dataset.title,say:o.dataset.say,how})};
+  o.addEventListener('click',()=>pick('click'));
+  o.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)pick('hover')});
+  o.addEventListener('focus',()=>pick('focus'));
 });
 
 /* ---------- chapter four: the exhibition (filter, shuffle, open all, R/E keys — all kept) ---------- */
-const workList=$('.list'),fx=$('.fx'),cnt=$('#cnt'),curator=$('#curator-say'),mini=$('[data-say-mirror]');
+const workList=$('.list'),fx=$('.fx'),cnt=$('#cnt');
 const shuffleButton=$('#shuffle-work'),toggleButton=$('#toggle-work'),workStatus=$('#work-status');
-const guide=html=>{say(curator,html);say(mini,html)};
-const lines=["Here's something I've been working on.","Good pick. Have a look around.","The links are right there if you want to try it."];
-let li=0;
 
 $$('.flt button[data-k]').forEach(b=>b.onclick=()=>{
   $$('.flt button[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -56,7 +52,7 @@ $$('.flt button[data-k]').forEach(b=>b.onclick=()=>{
   $$('.p').forEach(p=>{const on=k==='all'||p.dataset.k.split(' ').includes(k);p.hidden=!on;if(on)n++});
   cnt.textContent=n+(n===1?' project':' projects');
   if(fx)fx.hidden=!(k==='all'||fx.dataset.k.split(' ').includes(k));
-  guide(k==='all'?'Everything, then. Take your time.':'Only the <b>'+esc(k)+'</b> ones. Good choice.');
+  emit('filter',{k,n})
   setTimeout(updateToggleLabel);
 });
 
@@ -70,11 +66,11 @@ const reorderProjects=()=>{
 };
 const shuffleProjects=(announce=true)=>{
   if(calm)reorderProjects();else{workList.classList.add('is-shuffling');setTimeout(()=>{reorderProjects();workList.classList.remove('is-shuffling')},150)}
-  if(announce){workStatus.textContent='Projects shuffled into a new order.';guide('Shuffled! A different order every visit.')}
+  if(announce){workStatus.textContent='Projects shuffled into a new order.';emit('shuffle')}
 };
 let allowMany=false;
 const updateToggleLabel=()=>{const s=visibleProjects();toggleButton.textContent=s.length&&s.every(p=>p.open)?'close all −':'open all +'};
-const toggleProjects=()=>{const s=visibleProjects(),open=!(s.length&&s.every(p=>p.open));allowMany=true;s.forEach(p=>p.open=open);setTimeout(()=>{allowMany=false;updateToggleLabel()},60);workStatus.textContent=open?'All visible projects opened.':'All visible projects closed.';guide(open?'All of them at once? Bold.':'Tidied up.')};
+const toggleProjects=()=>{const s=visibleProjects(),open=!(s.length&&s.every(p=>p.open));allowMany=true;s.forEach(p=>p.open=open);setTimeout(()=>{allowMany=false;updateToggleLabel()},60);workStatus.textContent=open?'All visible projects opened.':'All visible projects closed.';emit('openall',{open})};
 reorderProjects();updateToggleLabel();
 shuffleButton.addEventListener('click',()=>shuffleProjects());toggleButton.addEventListener('click',toggleProjects);
 
@@ -86,19 +82,16 @@ workList.addEventListener('toggle',e=>{
   if(p.open){
     loadShot(p);
     if(!allowMany){visibleProjects().forEach(o=>{if(o!==p)o.open=false});
-      const name=$('h3',p).textContent,aside=$('.aside',p);
-      const msg=(aside&&li%2===1?esc(aside.textContent.replace('← ',''))+'.':lines[li%lines.length]);
-      guide('<b>'+esc(name)+'</b> '+msg);li++;
-      // on small screens the guide speaks from inside the opened project
-      let g=$('.gnote',p);if(!g){g=document.createElement('p');g.className='gnote';g.setAttribute('aria-hidden','true');$('.body',p).prepend(g)}
-      g.innerHTML='<img src="assets/character/head.webp" width="34" height="34" alt="">'+msg}
+      emit('project',{el:p,name:$('h3',p).textContent,aside:($('.aside',p)||{}).textContent||''})}
   }
   updateToggleLabel();
 },true);
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const k=e.key.toLowerCase();if(k==='r')shuffleProjects();if(k==='e')toggleProjects()});
 
 // links elsewhere that open a project (e.g. TrueFund from the journey)
-$$('[data-open]').forEach(a=>a.addEventListener('click',()=>{const p=document.getElementById(a.dataset.open);if(p){$$('.flt button[data-k="all"]')[0].click();p.open=true}}));
+function openProject(p){if(!p)return;const all=$('.flt button[data-k="all"]');if(all.getAttribute('aria-pressed')!=='true')all.click();p.open=true;return p}
+$$('[data-open]').forEach(a=>a.addEventListener('click',()=>openProject(document.getElementById(a.dataset.open))));
+window.ishalPage={openProject,emit};
 
 /* ---------- chapter five: the path fills as you walk it ---------- */
 const path=$('#path'),stops=$$('.stop',path);
@@ -149,25 +142,17 @@ addEventListener('scroll',req,{passive:true});
 let lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(innerWidth!==lw||Math.abs(innerHeight-lh)>120){lw=innerWidth;lh=innerHeight;fitS()}req()});
 fitS();frame();if(!eimg.complete)eimg.addEventListener('load',req);
 
-/* ---------- loader + 404 / offline states (kept) ---------- */
-const loader=$('#page-loader'),state=$('#site-state'),label=$('#state-label'),title=$('#state-title'),copy=$('#state-copy'),action=$('#state-action');
-body.classList.add('state-active');
-const hideLoader=()=>{loader.classList.add('is-leaving');if(state.hidden)body.classList.remove('state-active');setTimeout(()=>loader.hidden=true,calm?0:460)};
-if(document.readyState==='complete')setTimeout(hideLoader,calm?0:200);else addEventListener('load',()=>setTimeout(hideLoader,calm?0:200),{once:true});
-setTimeout(hideLoader,1800);
-const showState=offline=>{
-  state.hidden=false;body.classList.add('state-active');
-  if(offline){label.textContent='no internet · still friendly';title.textContent='The signal disappeared.';copy.textContent='Ishal will keep watch. Check your connection, then try again.';action.textContent='try again ↻'}
-  else{label.textContent='404 · wrong turn';title.textContent='This page wandered off.';copy.textContent="Nothing scary here. Ishal just couldn't find the page you asked for.";action.textContent='take me back home ↑'}
-  action.onclick=()=>offline?location.reload():location.assign('/');
-};
-const syncState=()=>{
-  const lost=location.pathname!=='/'&&location.pathname!=='/index.html'&&!/\/index\.html$/.test(location.pathname)&&location.protocol!=='file:';
-  body.classList.toggle('route-lost',lost);
-  if(!navigator.onLine||lost)showState(!navigator.onLine);
-  else{state.hidden=true;if(loader.hidden||loader.classList.contains('is-leaving'))body.classList.remove('state-active')}
-};
-addEventListener('offline',syncState);addEventListener('online',syncState);addEventListener('popstate',syncState);syncState();
+/* ---------- offline notice: only created when the connection actually drops (real 404s are 404.html) ---------- */
+let offlineBox=null;
+function syncOnline(){
+  if(navigator.onLine){if(offlineBox){offlineBox.remove();offlineBox=null}return}
+  if(offlineBox)return;
+  offlineBox=document.createElement('div');offlineBox.className='offline';offlineBox.setAttribute('role','status');
+  offlineBox.innerHTML='<img src="assets/character/head.webp" width="40" height="40" alt=""><p><b>No internet.</b> Everything already loaded still works. I\'ll keep watch.</p><button type="button" class="tl">try again ↻</button>';
+  offlineBox.querySelector('button').onclick=()=>location.reload();
+  document.body.appendChild(offlineBox);
+}
+addEventListener('offline',syncOnline);addEventListener('online',syncOnline);syncOnline();
 
 console.log('%chey 👋 thanks for peeking. everything here is hand-written. github.com/loki-369','font:14px monospace');
 })();
