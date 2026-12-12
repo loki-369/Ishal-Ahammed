@@ -207,7 +207,7 @@ let px=-1,py=-1,pRaf=0;
 function look(){
   pRaf=0;
   casts.forEach(c=>{
-    if(!c.visible||c.state!=='idle'||c.name==='journey'||c.name==='interests')return;
+    if(!c.visible||c.state!=='idle'||c.name==='journey'||c.name==='interests'||c.name==='hero')return;
     const r=c.btn.getBoundingClientRect(),cx=r.left+r.width/2,dx=px-cx,near=Math.abs(dx)<r.width*1.1&&py>r.top-60&&py<r.bottom+40;
     let want=c.home;
     if(c.home==='front'&&dx<-r.width*2.2)want='three-quarter';               // you're over the content on his left: he looks there
@@ -296,6 +296,37 @@ const syncDock=()=>dock.classList.toggle('show',heroOut&&!endIn&&!nav.classList.
 new IntersectionObserver(es=>{heroOut=!es[0].isIntersecting;if(!heroOut)panel.close(false);syncDock()},{threshold:0,rootMargin:'-40% 0px 0px 0px'}).observe(heroEl);
 new IntersectionObserver(es=>{endIn=es[0].isIntersecting&&es[0].intersectionRatio>.25;if(endIn)panel.close(false);syncDock()},{threshold:[0,.25,.5]}).observe(endEl);
 new MutationObserver(syncDock).observe(nav,{attributes:true,attributeFilter:['class']});
+
+/* ---------- the cover: turn him around through the five views of the model sheet ---------- */
+const ctl=$$('.turn-ctl button'),order=ctl.map(b=>b.dataset.pose),stage=$('#turn-stage');
+const TURN_LINES={'three-quarter':"Three-quarter. My explaining angle.",side:"Side profile. The hair does that on its own.",'three-quarter-back':"Almost round…",back:"That's the back. Come round the front, there's more to see."};
+let turnSaid={},tBack=0,lastTurn='front';
+function turnTo(p,{speak=true}={}){
+  if(!hero||!POSES[p])return;lastTurn=p;hero.home=p;hero.setPose(p);
+  ctl.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose===p)));
+  if(speak&&TURN_LINES[p]&&!turnSaid[p]){turnSaid[p]=1;hero.say(TURN_LINES[p],{ttl:3800})}
+}
+ctl.forEach((b,i)=>{
+  b.addEventListener('click',()=>turnTo(b.dataset.pose));
+  b.addEventListener('keydown',e=>{
+    const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
+    const n=ctl[(i+d+ctl.length)%ctl.length];n.focus();turnTo(n.dataset.pose)});
+});
+if(stage&&hero){
+  // desktop: moving across him turns him; leaving brings him back to the front
+  let tr=0;
+  stage.addEventListener('pointermove',e=>{
+    if(!fine()||e.pointerType!=='mouse'||tr)return;
+    tr=requestAnimationFrame(()=>{tr=0;const r=hero.btn.getBoundingClientRect(),w=r.width*3.2,x=(e.clientX-(r.left+r.width/2-w/2))/w;
+      if(x<0||x>1)return;clearTimeout(tBack);turnTo(order[Math.min(order.length-1,Math.floor(x*order.length))],{speak:false})});
+  });
+  stage.addEventListener('pointerleave',()=>{clearTimeout(tBack);tBack=setTimeout(()=>turnTo('front',{speak:false}),900)});
+  // touch: swipe across him
+  let sx=null;
+  hero.btn.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  hero.btn.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<40)return;
+    const i=order.indexOf(lastTurn),n=order[(i+(dx<0?1:-1)+order.length)%order.length];turnTo(n)},{passive:true});
+}
 
 /* ---------- small extras ---------- */
 // INSIGHT card: a very small tilt that follows the pointer (desktop only)
