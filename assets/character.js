@@ -62,12 +62,15 @@ class Cast{
     this.body.dataset.state='idle';
   }
   setPose(p){
-    if(!POSES[p]||p===this.pose)return;this.pose=p;const img=this.img,set=srcset(p);
-    const swap=()=>{img.srcset=set;img.src=`assets/character/${p}.webp`;img.classList.remove('pose-out')};
+    if(!POSES[p]||p===this.pose)return;
+    this.pose=p;
+    const token=(this._poseToken=(this._poseToken||0)+1);
+    const img=this.img,set=srcset(p);
+    const swap=()=>{if(token!==this._poseToken)return;img.srcset=set;img.src=`assets/character/${p}.webp`;img.classList.remove('pose-out')};
     if(calm()){swap();return}
     img.classList.add('pose-out');
     const pre=new Image();pre.sizes=img.sizes;pre.srcset=set;
-    const go=()=>setTimeout(swap,T.short*0.6);
+    const go=()=>{if(token===this._poseToken)setTimeout(swap,T.short*0.6)};
     (pre.decode?pre.decode():Promise.resolve()).then(go,go);
   }
   // state machine: a higher-priority state can interrupt a lower one, never the other way round
@@ -300,32 +303,35 @@ new MutationObserver(syncDock).observe(nav,{attributes:true,attributeFilter:['cl
 /* ---------- the cover: turn him around through the five views of the model sheet ---------- */
 const ctl=$$('.turn-ctl button'),order=ctl.map(b=>b.dataset.pose),stage=$('#turn-stage');
 const TURN_LINES={'three-quarter':"Three-quarter. My explaining angle.",side:"Side profile. The hair does that on its own.",'three-quarter-back':"Almost round…",back:"That's the back. Come round the front, there's more to see."};
-let turnSaid={},tBack=0,lastTurn='front';
-function turnTo(p,{speak=true}={}){
-  if(!hero||!POSES[p])return;lastTurn=p;hero.home=p;hero.setPose(p);
+let turnSaid={},tBack=0,lastTurn='front',manualPose=false;
+function turnTo(p,{speak=true,manual=false}={}){
+  if(!hero||!POSES[p])return;
+  if(manual)manualPose=true;
+  lastTurn=p;hero.home=p;hero.setPose(p);
   ctl.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose===p)));
   if(speak&&TURN_LINES[p]&&!turnSaid[p]){turnSaid[p]=1;hero.say(TURN_LINES[p],{ttl:3800})}
 }
 ctl.forEach((b,i)=>{
-  b.addEventListener('click',()=>turnTo(b.dataset.pose));
+  b.addEventListener('click',()=>turnTo(b.dataset.pose,{manual:true}));
   b.addEventListener('keydown',e=>{
     const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
-    const n=ctl[(i+d+ctl.length)%ctl.length];n.focus();turnTo(n.dataset.pose)});
+    const n=ctl[(i+d+ctl.length)%ctl.length];n.focus();turnTo(n.dataset.pose,{manual:true})});
 });
 if(stage&&hero){
-  // desktop: moving across him turns him; leaving brings him back to the front
+  // desktop: moving directly across the character turns him; clicking buttons locks the chosen view until you scrub him again
   let tr=0;
-  stage.addEventListener('pointermove',e=>{
+  hero.btn.addEventListener('pointermove',e=>{
     if(!fine()||e.pointerType!=='mouse'||tr)return;
-    tr=requestAnimationFrame(()=>{tr=0;const r=hero.btn.getBoundingClientRect(),w=r.width*3.2,x=(e.clientX-(r.left+r.width/2-w/2))/w;
+    manualPose=false;
+    tr=requestAnimationFrame(()=>{tr=0;const r=hero.btn.getBoundingClientRect(),w=r.width*2.2,x=(e.clientX-(r.left+r.width/2-w/2))/w;
       if(x<0||x>1)return;clearTimeout(tBack);turnTo(order[Math.min(order.length-1,Math.floor(x*order.length))],{speak:false})});
   });
-  stage.addEventListener('pointerleave',()=>{clearTimeout(tBack);tBack=setTimeout(()=>turnTo('front',{speak:false}),900)});
+  hero.btn.addEventListener('pointerleave',()=>{if(manualPose)return;clearTimeout(tBack);tBack=setTimeout(()=>{if(!manualPose)turnTo('front',{speak:false})},900)});
   // touch: swipe across him
   let sx=null;
   hero.btn.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
   hero.btn.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<40)return;
-    const i=order.indexOf(lastTurn),n=order[(i+(dx<0?1:-1)+order.length)%order.length];turnTo(n)},{passive:true});
+    const i=order.indexOf(lastTurn),n=order[(i+(dx<0?1:-1)+order.length)%order.length];turnTo(n,{manual:true})},{passive:true});
 }
 
 /* ---------- small extras ---------- */
