@@ -21,19 +21,6 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="ghost-state" id="page-loader" role="status" aria-label="Loading portfolio">
-  <div class="ghost-state__inner"><div class="ghost-state__figure"></div><p class="ghost-state__label ghost-state__dots">waking things up</p></div>
-</div>
-<div class="ghost-state" id="site-state" hidden>
-  <div class="ghost-state__inner">
-    <div class="ghost-state__figure"></div>
-    <p class="ghost-state__label" id="state-label">404 · wrong turn</p>
-    <h1 id="state-title">This page wandered off.</h1>
-    <p id="state-copy">Nothing scary here. The little ghost just couldn't find the page you asked for.</p>
-    <button class="btn" id="state-action" type="button">take me back home ↑</button>
-  </div>
-</div>
-
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/character/head.webp" width="34" height="34" alt=""><span>Ishal Ahammed</span></a>
@@ -70,8 +57,8 @@
       </div>
     </div>
     <div class="host">
-      <p class="bubble tail-right">Hey, I'm Ishal. Come, let me show you around.</p>
-      <figure class="char breathe"><img src="assets/character/front.webp" srcset="assets/character/front-sm.webp 193w, assets/character/front.webp 345w" sizes="(max-width:820px) 160px, 260px" width="345" height="1000" alt="Illustrated Ishal: messy dark hair, brown T-shirt, black trousers, white sneakers and a green watch, smiling at you." fetchpriority="high"></figure>
+      <p class="bubble tail-right" data-bubble="hero"><span class="say">Hey, I'm Ishal. Come, let me show you around.</span></p>
+      <figure class="char" data-cast="hero" data-home="front"><button class="char-btn" type="button" aria-label="Talk to Ishal"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/front.webp" srcset="assets/character/front-sm.webp 193w, assets/character/front.webp 345w" sizes="(max-width:820px) 160px, 260px" width="345" height="1000" alt="Illustrated Ishal: messy dark hair, brown T-shirt, black trousers, white sneakers and a green watch, smiling at you." fetchpriority="high"></span></span></button></figure>
       <span class="cap" aria-hidden="true">fig. 1 · the host, front view</span>
     </div>
   </div>
@@ -94,8 +81,8 @@
       <p class="links-row"><a href="https://github.com/loki-369" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ishal-ahammed-a75851286/" target="_blank" rel="noopener">LinkedIn</a> · <a href="#contact">say hi</a></p>
     </div>
     <div class="stand reveal">
-      <p class="bubble tail-right">Here's the short version of me.</p>
-      <figure class="char breathe"><img src="assets/character/three-quarter.webp" srcset="assets/character/three-quarter-sm.webp 179w, assets/character/three-quarter.webp 320w" sizes="(max-width:820px) 90px, 200px" width="320" height="1000" loading="lazy" alt="Ishal, turned three-quarters, explaining."></figure>
+      <p class="bubble tail-right" data-bubble="about"><span class="say">Here's the short version of me.</span></p>
+      <figure class="char" data-cast="about" data-home="three-quarter"><button class="char-btn" type="button" aria-label="Talk to Ishal about himself"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/three-quarter.webp" srcset="assets/character/three-quarter-sm.webp 179w, assets/character/three-quarter.webp 320w" sizes="(max-width:820px) 90px, 200px" width="320" height="1000" loading="lazy" alt="Ishal, turned three-quarters, explaining."></span></span></button></figure>
     </div>
     </div>
   </div>
@@ -129,8 +116,8 @@
           <span>New places</span></button>
       </div>
       <div class="guide">
-        <p class="bubble tail-right" id="int-say" aria-live="polite"><b>my world</b>Tap anything on the shelf. Each one is a little bit of me.</p>
-        <figure class="char breathe"><img src="assets/character/side.webp" srcset="assets/character/side-sm.webp 108w, assets/character/side.webp 193w" sizes="(max-width:900px) 74px, 170px" width="193" height="1000" loading="lazy" alt="Ishal in side profile, looking at the shelf."></figure>
+        <p class="bubble tail-right" id="int-say" data-bubble="interests"><span class="say"><b>my world</b>Tap anything on the shelf. Each one is a little bit of me.</span></p>
+        <figure class="char" data-cast="interests" data-home="side"><button class="char-btn" type="button" aria-label="Talk to Ishal about his interests"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/side.webp" srcset="assets/character/side-sm.webp 108w, assets/character/side.webp 193w" sizes="(max-width:900px) 74px, 170px" width="193" height="1000" loading="lazy" alt="Ishal in side profile, looking at the shelf."></span></span></button></figure>
       </div>
     </div>
   </div>
@@ -143,7 +130,7 @@
       <p class="kicker">Chapter four · the exhibition</p>
       <h2 class="scene-title reveal" id="work-title">Things I've built</h2>
       <p class="lead reveal">Tap any of them for the story and the links. Some are live, some are on GitHub, and one is still a prototype.</p>
-      <div class="mini-guide" aria-hidden="true"><img src="assets/character/head.webp" width="52" height="52" alt=""><p class="bubble tail-left" data-say-mirror>Pick one. I'll tell you about it.</p></div>
+      <div class="mini-guide" aria-hidden="true"><img src="assets/character/head.webp" width="52" height="52" alt=""><p class="bubble tail-left" data-say-mirror><span class="say">Pick one. I'll tell you about it.</span></p></div>
 
       <article class="fx reveal" data-k="web" aria-labelledby="fx-t">
         <span class="fx-note" aria-hidden="true">three years and counting</span>
@@ -188,9 +175,9 @@
           <div class="body"><p>Upload bank statements as PDF, XLSX or CSV. CHELAV sorts transactions into categories, stops duplicate imports, reconciles balances against the statement and tracks transfers between accounts without counting them twice.</p><p>It's a mobile-first PWA built with Next.js, TypeScript, Tailwind CSS and Supabase.</p><p class="lk"><a href="chelav.html">case study →</a><a href="https://chelav-omega.vercel.app/" target="_blank" rel="noopener">live ↗</a><a href="https://github.com/loki-369/CHELAV" target="_blank" rel="noopener">code ↗</a></p></div></details>
       </div>
     </div>
-    <aside class="curator" aria-hidden="true">
-      <p class="bubble tail-down" id="curator-say">Pick one. I'll tell you about it.</p>
-      <figure class="char breathe"><img src="assets/character/three-quarter.webp" srcset="assets/character/three-quarter-sm.webp 179w, assets/character/three-quarter.webp 320w" sizes="150px" width="320" height="1000" loading="lazy" alt=""></figure>
+    <aside class="curator" aria-label="Ishal, your guide to the projects">
+      <p class="bubble tail-down" id="curator-say" data-bubble="work"><span class="say">Pick one. I'll tell you about it.</span></p>
+      <figure class="char" data-cast="work" data-home="three-quarter"><button class="char-btn" type="button" aria-label="Ask Ishal about his projects"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/three-quarter.webp" srcset="assets/character/three-quarter-sm.webp 179w, assets/character/three-quarter.webp 320w" sizes="150px" width="320" height="1000" loading="lazy" alt=""></span></span></button></figure>
     </aside>
   </div>
 </section>
@@ -239,9 +226,10 @@
         <li class="chapter" aria-hidden="true">now</li>
         <li class="stop"><span class="pin" aria-hidden="true"></span><h3>Looking for developer work</h3><p>And happy to pick up small projects that have a real problem behind them.</p><a class="tl" href="#contact">say hi ↓</a></li>
       </ol>
-      <div class="walker reveal" aria-hidden="true">
-        <figure class="char"><img src="assets/character/three-quarter-back.webp" srcset="assets/character/three-quarter-back-sm.webp 177w, assets/character/three-quarter-back.webp 316w" sizes="170px" width="316" height="1000" loading="lazy" alt=""></figure>
-        <span class="cap">fig. 4 · on the way</span>
+      <div class="walker reveal">
+        <p class="bubble tail-down gone" data-bubble="journey"><span class="say"></span></p>
+        <figure class="char" data-cast="journey" data-home="three-quarter-back"><button class="char-btn" type="button" aria-label="Ask Ishal about his journey"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/three-quarter-back.webp" srcset="assets/character/three-quarter-back-sm.webp 177w, assets/character/three-quarter-back.webp 316w" sizes="170px" width="316" height="1000" loading="lazy" alt=""></span></span></button></figure>
+        <span class="cap" aria-hidden="true">fig. 4 · on the way</span>
       </div>
     </div>
   </div>
@@ -262,6 +250,7 @@
           <figure class="snap"><img src="assets/img/presenting.webp" width="820" height="1093" loading="lazy" alt="Ishal presenting next to a screen" style="object-position:50% 28%"><figcaption>presenting</figcaption></figure>
           <figure class="snap"><img src="assets/img/at-the-desk.webp" width="820" height="1093" loading="lazy" alt="Ishal working at a laptop with code on a screen behind him" style="object-position:50% 45%"><figcaption>at the desk</figcaption></figure>
         </div>
+        <p class="bubble tail-down gone ws-bubble" data-bubble="workshop"><span class="say"></span></p>
         <p class="desk-note voice" aria-hidden="true">no template,<br>written by hand</p>
         <svg class="desk" viewBox="0 0 440 300" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -278,7 +267,7 @@
             <path d="M392 176c-14-6-18-20-12-30 10 4 14 16 12 30zM392 186c12-8 26-6 30 2-10 8-22 6-30-2z" fill="var(--leaf)"/>
           </g>
         </svg>
-        <figure class="char breathe"><img src="assets/character/three-quarter.webp" srcset="assets/character/three-quarter-sm.webp 179w, assets/character/three-quarter.webp 320w" sizes="(max-width:520px) 100px, 140px" width="320" height="1000" loading="lazy" alt="Ishal standing at his desk."></figure>
+        <figure class="char" data-cast="workshop" data-home="three-quarter"><button class="char-btn" type="button" aria-label="Ask Ishal how he works"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/three-quarter.webp" srcset="assets/character/three-quarter-sm.webp 179w, assets/character/three-quarter.webp 320w" sizes="(max-width:520px) 100px, 140px" width="320" height="1000" loading="lazy" alt="Ishal standing at his desk."></span></span></button></figure>
       </div>
     </div>
     <ol class="steps reveal" aria-label="How I approach building things">
@@ -314,8 +303,8 @@
         </ul>
       </div>
       <div class="waver reveal">
-        <p class="bubble tail-right">Thanks for walking around with me. See you soon!</p>
-        <figure class="char breathe"><img src="assets/character/front.webp" srcset="assets/character/front-sm.webp 193w, assets/character/front.webp 345w" sizes="(max-width:820px) 104px, 170px" width="345" height="1000" loading="lazy" alt="Ishal saying goodbye."></figure>
+        <p class="bubble tail-right" data-bubble="contact"><span class="say">Thanks for walking around with me. See you soon!</span></p>
+        <figure class="char" data-cast="contact" data-home="front"><button class="char-btn" type="button" aria-label="Say hi to Ishal"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/front.webp" srcset="assets/character/front-sm.webp 193w, assets/character/front.webp 345w" sizes="(max-width:820px) 104px, 170px" width="345" height="1000" loading="lazy" alt="Ishal saying goodbye."></span></span></button></figure>
       </div>
     </div>
     <div class="offwalk reveal" aria-hidden="true"><img src="assets/character/back-sm.webp" width="193" height="560" loading="lazy" alt=""><p>…and off he goes. Keep scrolling.</p></div>
@@ -329,8 +318,27 @@
   <div class="acts"><a class="btn" href="#top" data-top>take me back up ↑</a><a class="btn o" href="#contact">or say hi</a></div>
   <p class="copy">© 2026 Ishal Ahammed · hand-coded in plain HTML, CSS &amp; JS · last updated December 2026</p></div></div>
 
+
+<div class="dock" id="dock">
+  <section class="panel" id="guide-panel" role="dialog" aria-modal="false" aria-labelledby="gp-title" hidden>
+    <header class="panel-head"><img src="assets/character/head.webp" width="44" height="44" alt=""><div><p class="panel-title" id="gp-title">Where to?</p><p class="panel-sub">Pick one and I'll take you there.</p></div><button class="panel-x" type="button" id="gp-close" aria-label="Close the guide">×</button></header>
+    <div class="panel-answer" id="gp-answer" hidden></div>
+    <ul class="panel-options" id="gp-options">
+      <li><button type="button" data-ask="projects">Show me your projects</button></li>
+      <li><button type="button" data-ask="about">Tell me about yourself</button></li>
+      <li><button type="button" data-ask="chelav">What is CHELAV?</button></li>
+      <li><button type="button" data-ask="insight">What is INSIGHT?</button></li>
+      <li><button type="button" data-ask="interests">What are you into?</button></li>
+      <li><button type="button" data-ask="contact">How can I contact you?</button></li>
+    </ul>
+    <p class="panel-foot">Shortcuts, not a chatbot. Everything here is on the page.</p>
+  </section>
+  <button class="dock-btn" id="dock-btn" type="button" aria-expanded="false" aria-controls="guide-panel"><img src="assets/character/head.webp" width="48" height="48" alt=""><span class="dock-label">Guide me</span></button>
+</div>
+<p class="sr-only" id="cast-live" aria-live="polite"></p>
 <a class="up" id="top-btn" href="#top" data-top aria-label="Back to top"><svg viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="20"/><circle id="ring" cx="22" cy="22" r="20" pathLength="100"/><path d="M22 29V15M15 21l7-7 7 7"/></svg></a>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/character.js" defer></script>
 </body>
 </html>
