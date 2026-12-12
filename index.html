@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ishal Ahammed</title>
 <meta name="description" content="Ishal Ahammed builds websites and Android apps. Here are the things he has made and how to reach him.">
-<meta name="theme-color" content="#f3eee4">
+<meta name="theme-color" content="#f3f1ea">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ishal Ahammed">
-<meta property="og:description" content="Fascinated by what doesn't exist yet. Websites, Android apps and the things in between.">
+<meta property="og:description" content="Field notes of a developer who builds websites and Android apps.">
 <meta property="og:image" content="assets/character/front.webp">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="favicon-ishal.png">
 <script>try{var t=localStorage.getItem('ia-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="preload" as="image" href="assets/character/front.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -23,17 +23,17 @@
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/character/head.webp" width="34" height="34" alt=""><span>Ishal Ahammed</span></a>
-    <nav class="nav" id="nav" aria-label="Sections">
-      <ul id="nav-list">
-        <li><a href="#top">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#interests">Interests</a></li>
-        <li><a href="#work">Projects</a></li>
-        <li><a href="#journey">Journey</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+    <a class="brand" href="#top"><img src="assets/character/head.webp" width="30" height="30" alt=""><span>Ishal Ahammed <i>field notes</i></span></a>
+    <nav class="nav" id="nav" aria-label="Contents">
+      <ol id="nav-list">
+        <li><a href="#top"><b>i</b>Home</a></li>
+        <li><a href="#about"><b>ii</b>About</a></li>
+        <li><a href="#interests"><b>iii</b>Interests</a></li>
+        <li><a href="#work"><b>iv</b>Projects</a></li>
+        <li><a href="#journey"><b>v</b>Journey</a></li>
+        <li><a href="#contact"><b>vi</b>Contact</a></li>
+      </ol>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">Contents</button>
       <button class="tg" id="tg" type="button" aria-label="Switch colour theme"><i aria-hidden="true"></i><span>dark</span></button>
     </nav>
   </div>
@@ -42,36 +42,49 @@
 
 <main id="main">
 
-<!-- 01 · the arrival -->
-<section class="arrival hello" id="top" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="copy">
-      <p class="status"><i aria-hidden="true"></i>Open to developer work</p>
-      <h1 id="hero-title">Fascinated by what <em>doesn't exist</em> yet.</h1>
-      <p class="sub">Exploring ideas, experimenting with technology, and turning curiosity into things worth experiencing.</p>
-      <p class="who"><b>Ishal Ahammed.</b> I build websites and Android apps.</p>
+<!-- i · cover: the model sheet -->
+<section class="cover" id="top" aria-labelledby="hero-title">
+  <div class="wrap cover-grid">
+    <p class="sheet-head mono" aria-hidden="true"><span>Field notes · Ishal Ahammed</span><span>No. 2026</span></p>
+    <div class="cover-copy">
+      <p class="status mono"><i aria-hidden="true"></i>Open to developer work</p>
+      <h1 id="hero-title"><span class="name">Ishal Ahammed</span> builds websites and Android apps, usually because something was slow, or because a friend asked <em>“can you make a thing that…”</em></h1>
+      <p class="sub">Fascinated by what doesn't exist yet. Exploring ideas, experimenting with technology, and turning curiosity into things worth experiencing. Into AI, football and new places.</p>
       <div class="acts">
-        <a class="btn" href="#about">Come, look around <span class="ar">↓</span></a>
-        <a class="tl" href="https://github.com/loki-369" target="_blank" rel="noopener">GitHub</a>
-        <a class="tl" href="https://www.linkedin.com/in/ishal-ahammed-a75851286/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#work">See the work <span class="ar">↓</span></a>
+        <a class="tl" href="https://github.com/loki-369" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="tl" href="https://www.linkedin.com/in/ishal-ahammed-a75851286/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
-    <div class="host">
-      <p class="bubble tail-right" data-bubble="hero"><span class="say">Hey, I'm Ishal. Come, let me show you around.</span></p>
+    <div class="host" id="turn-stage">
+      <p class="bubble note-left" data-bubble="hero"><span class="say">Hey, I'm Ishal. Come, let me show you around.</span></p>
       <figure class="char" data-cast="hero" data-home="front"><button class="char-btn" type="button" aria-label="Talk to Ishal"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/front.webp" srcset="assets/character/front-sm.webp 193w, assets/character/front.webp 345w" sizes="(max-width:820px) 160px, 260px" width="345" height="1000" alt="Illustrated Ishal: messy dark hair, brown T-shirt, black trousers, white sneakers and a green watch, smiling at you." fetchpriority="high"></span></span></button></figure>
-      <span class="cap" aria-hidden="true">fig. 1 · the host, front view</span>
+      <div class="turn-ctl" role="group" aria-label="Turn the character around">
+        <button type="button" data-pose="front" aria-pressed="true">front</button>
+        <button type="button" data-pose="three-quarter" aria-pressed="false">¾ front</button>
+        <button type="button" data-pose="side" aria-pressed="false">side</button>
+        <button type="button" data-pose="three-quarter-back" aria-pressed="false">¾ back</button>
+        <button type="button" data-pose="back" aria-pressed="false">back</button>
+      </div>
+      <p class="fig mono" aria-hidden="true">fig. 1 — the host. <span class="turn-hint">Move across him, or use ← →, to turn him around.</span></p>
     </div>
   </div>
-  <a class="scroll-cue" href="#about" aria-label="Scroll to the next chapter"><span></span>explore</a>
+  <a class="scroll-cue mono" href="#about"><span aria-hidden="true"></span>open the notebook</a>
 </section>
 
-<!-- 02 · get to know me -->
-<section class="scene know" id="about" aria-labelledby="about-title">
-  <div class="wrap">
-    <p class="kicker">Chapter two · get to know me</p>
-    <h2 class="scene-title reveal" id="about-title">A bit about me</h2>
-    <div class="grid">
-    <div>
+<!-- ii · about: an interview -->
+<section class="scene interview" id="about" aria-labelledby="about-title">
+  <div class="wrap interview-grid">
+    <header class="margin">
+      <p class="kicker mono">ii · About</p>
+      <h2 class="title reveal" id="about-title">A bit about me</h2>
+      <p class="aside-note mono">An interview in four questions. The answers are mine, word for word.</p>
+      <div class="stand reveal">
+        <p class="bubble note-up" data-bubble="about"><span class="say">Here's the short version of me.</span></p>
+        <figure class="char" data-cast="about" data-home="three-quarter"><button class="char-btn" type="button" aria-label="Talk to Ishal about himself"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/three-quarter.webp" srcset="assets/character/three-quarter-sm.webp 179w, assets/character/three-quarter.webp 320w" sizes="(max-width:820px) 90px, 200px" width="320" height="1000" loading="lazy" alt="Ishal, turned three-quarters, explaining."></span></span></button></figure>
+      </div>
+    </header>
+    <div class="qa">
       <ol class="talk">
         <li class="reveal"><span class="q">what do you do?</span><p class="a">I build websites and Android apps. Most of them started because something was slow or annoying, or because a friend asked <mark>"can you make a thing that…"</mark></p></li>
         <li class="reveal"><span class="q">where do the ideas come from?</span><p class="a">My best projects came from small problems. Printing Polaroids for events was slow, so I wrote OrmaPrint. Our event needed a website, so InnoFesta got its Harry Potter theme. The fuel calculator was only for me until my friends kept asking for more features.</p></li>
@@ -80,20 +93,19 @@
       </ol>
       <p class="links-row"><a href="https://github.com/loki-369" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ishal-ahammed-a75851286/" target="_blank" rel="noopener">LinkedIn</a> · <a href="#contact">say hi</a></p>
     </div>
-    <div class="stand reveal">
-      <p class="bubble tail-right" data-bubble="about"><span class="say">Here's the short version of me.</span></p>
-      <figure class="char" data-cast="about" data-home="three-quarter"><button class="char-btn" type="button" aria-label="Talk to Ishal about himself"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/three-quarter.webp" srcset="assets/character/three-quarter-sm.webp 179w, assets/character/three-quarter.webp 320w" sizes="(max-width:820px) 90px, 200px" width="320" height="1000" loading="lazy" alt="Ishal, turned three-quarters, explaining."></span></span></button></figure>
-    </div>
-    </div>
   </div>
 </section>
 
-<!-- 03 · my world of interests -->
-<section class="scene interests" id="interests" aria-labelledby="int-title">
+<!-- iii · interests: a drawer of specimens -->
+<section class="scene drawer-scene" id="interests" aria-labelledby="int-title">
   <div class="wrap">
-    <p class="kicker">Chapter three · my world</p>
-    <h2 class="scene-title reveal" id="int-title">The things that pull me in.</h2>
-    <p class="lead reveal">A shelf of things that keep me curious. Pick one up.</p>
+    <header class="drawer-head">
+      <div>
+        <p class="kicker mono">iii · Interests</p>
+        <h2 class="title reveal" id="int-title">The things that pull me in.</h2>
+      </div>
+      <p class="lead reveal">A shelf of things that keep me curious. Pick one up.</p>
+    </header>
     <div class="cabinet">
       <div class="shelf" role="group" aria-label="Interests">
         <button class="obj" type="button" aria-pressed="false" data-title="Technology &amp; AI" data-say="AI keeps turning up in what I build: Gemini in Unify, RAG chat in OrmaVault AI, and on-device Gemini Nano in MEND.">
@@ -109,29 +121,31 @@
           <svg viewBox="0 0 100 80" aria-hidden="true"><circle class="ink-l" cx="50" cy="42" r="30"/><circle class="ink-l" cx="50" cy="42" r="23" stroke-dasharray="2 5"/><path class="f-sun" d="M50 20l7 22H43z"/><path class="f-paper" d="M50 64l-7-22h14z"/><circle class="f-brown" cx="50" cy="42" r="3"/></svg>
           <span>Discovery</span></button>
         <button class="obj" type="button" aria-pressed="false" data-title="Football &amp; sport" data-say="Football and sport. The best excuse I know to get away from a screen for a while.">
-          <svg viewBox="0 0 100 80" aria-hidden="true"><circle class="f-paper" cx="50" cy="40" r="30"/><circle class="ink-l" cx="50" cy="40" r="30"/><path d="M50 28l11 8-4 13H43l-4-13z" fill="#1f1b17"/><path class="ink-l" style="stroke:#1f1b17" d="M50 28V12M61 36l15-5M57 49l9 13M43 49l-9 13M39 36l-15-5"/></svg>
+          <svg viewBox="0 0 100 80" aria-hidden="true"><circle class="f-paper" cx="50" cy="40" r="30"/><circle class="ink-l" cx="50" cy="40" r="30"/><path d="M50 28l11 8-4 13H43l-4-13z" style="fill:var(--ink)"/><path class="ink-l" d="M50 28V12M61 36l15-5M57 49l9 13M43 49l-9 13M39 36l-15-5"/></svg>
           <span>Football &amp; sport</span></button>
         <button class="obj" type="button" aria-pressed="false" data-title="New places" data-say="New places, new people, new ideas. Some of the best ones show up a long way from a desk.">
           <svg viewBox="0 0 100 80" aria-hidden="true"><path class="ink-l" d="M8 70c14-4 22-14 30-26" stroke-dasharray="3 6"/><path class="f-paper" d="M38 44l54-32-22 52-12-14z"/><path class="ink-l" d="M38 44l54-32-22 52-12-14zM58 50l34-38"/></svg>
           <span>New places</span></button>
       </div>
       <div class="guide">
-        <p class="bubble tail-right" id="int-say" data-bubble="interests"><span class="say"><b>my world</b>Tap anything on the shelf. Each one is a little bit of me.</span></p>
+        <p class="bubble note-left" id="int-say" data-bubble="interests"><span class="say"><b>my world</b>Tap anything on the shelf. Each one is a little bit of me.</span></p>
         <figure class="char" data-cast="interests" data-home="side"><button class="char-btn" type="button" aria-label="Talk to Ishal about his interests"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/side.webp" srcset="assets/character/side-sm.webp 108w, assets/character/side.webp 193w" sizes="(max-width:900px) 74px, 170px" width="193" height="1000" loading="lazy" alt="Ishal in side profile, looking at the shelf."></span></span></button></figure>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 04 · things I've built -->
+<!-- iv · projects: two plates and an index -->
 <section class="scene work" id="work" aria-labelledby="work-title">
-  <div class="wrap work-grid">
-    <div>
-      <p class="kicker">Chapter four · the exhibition</p>
-      <h2 class="scene-title reveal" id="work-title">Things I've built</h2>
+  <div class="wrap">
+    <header class="work-head">
+      <p class="kicker mono">iv · Projects</p>
+      <h2 class="title reveal" id="work-title">Things I've built</h2>
       <p class="lead reveal">Tap any of them for the story and the links. Some are live, some are on GitHub, and one is still a prototype.</p>
-      <div class="mini-guide" aria-hidden="true"><img src="assets/character/head.webp" width="52" height="52" alt=""><p class="bubble tail-left" data-say-mirror><span class="say">Pick one. I'll tell you about it.</span></p></div>
+    </header>
 
+    <div class="plates">
+      <p class="plate-label mono" aria-hidden="true">Plate I</p>
       <article class="fx reveal" data-k="web" aria-labelledby="fx-t">
         <span class="fx-note" aria-hidden="true">three years and counting</span>
         <div>
@@ -144,15 +158,30 @@
         </div>
         <a class="fx-shot" href="insight.html" aria-label="INSIGHT case study"><span class="bar">insight-2027.meskeveeyamcollege.ac.in</span><img src="assets/insight/home-desktop.webp" width="1600" height="1000" loading="lazy" alt="The INSIGHT 5.0 conference website homepage."></a>
       </article>
+      <p class="plate-label mono" aria-hidden="true">Plate II</p>
+      <article class="plate reveal" aria-labelledby="pl-chelav">
+        <a class="plate-shot" href="chelav.html" aria-label="CHELAV case study"><img src="assets/chelav/chelav-login.png" loading="lazy" alt="The CHELAV sign-in screen." width="1200" height="750"></a>
+        <div class="plate-copy">
+          <p class="fx-badge">INDEPENDENT PRODUCT</p>
+          <h3 id="pl-chelav">CHELAV <span class="ml">ചെലവ്</span></h3>
+          <p>Bank statements in, a clear picture of your money out.</p>
+          <p class="mono small">next.js · supabase</p>
+          <p class="fx-links"><a class="btn" href="chelav.html">read the case study <span class="ar">→</span></a><a class="tl" href="https://chelav-omega.vercel.app/" target="_blank" rel="noopener">live ↗</a></p>
+        </div>
+      </article>
+    </div>
 
-      <div class="flt" role="group" aria-label="Filter projects">
+    <div class="index-grid">
+      <div class="index">
+        <h3 class="index-title mono">Index of works</h3>
+        <div class="mini-guide" aria-hidden="true"><img src="assets/character/head.webp" width="44" height="44" alt=""><p class="bubble note-left" data-say-mirror><span class="say">Pick one. I'll tell you about it.</span></p></div>
+        <div class="flt" role="group" aria-label="Filter projects">
         <button type="button" data-k="all" aria-pressed="true">all</button><button type="button" data-k="web" aria-pressed="false">web</button><button type="button" data-k="mobile" aria-pressed="false">mobile</button><button type="button" data-k="ai" aria-pressed="false">ai</button>
         <span class="flt-tools"><button type="button" class="flt-action" id="shuffle-work" title="Shuffle projects (R)">shuffle ↻</button><button type="button" class="flt-action" id="toggle-work" title="Open or close visible projects (E)">open all +</button></span>
         <span class="cnt" id="cnt">10 projects</span><span class="sr-only" id="work-status" aria-live="polite"></span>
       </div>
-      <p class="project-hint"><span>pick one to read the short story</span><span>click the same title again to close it</span></p>
-
-      <div class="list">
+        <p class="project-hint"><span>pick one to read the short story</span><span>click the same title again to close it</span></p>
+        <div class="list">
         <details class="p" data-k="web" data-shot="assets/projects/fuel-calculator.webp"><summary><span class="n">01</span><span><h3>Fuel Calculator</h3><span class="aside">← friends use this one</span><span class="one">Works out fuel costs fast.</span></span><span class="tags">web app</span><span class="pm" aria-hidden="true">+</span></summary>
           <div class="body"><p>I built it for myself first. Then friends started using it, and most of the features since then came from their suggestions.</p><p class="lk"><a href="https://fuel-calculator-rust.vercel.app/" target="_blank" rel="noopener">live ↗</a><a href="https://github.com/loki-369/fuel-calculator" target="_blank" rel="noopener">code ↗</a></p></div></details>
         <details class="p" data-k="web" data-shot="assets/projects/innofesta.webp"><summary><span class="n">02</span><span><h3>InnoFesta</h3><span class="aside">harry potter themed!</span><span class="one">The website for our all-Kerala IEDC college event.</span></span><span class="tags">event site</span><span class="pm" aria-hidden="true">+</span></summary>
@@ -174,20 +203,24 @@
         <details class="p" data-k="web" data-shot="assets/chelav/chelav-login.png"><summary><span class="n">10</span><span><h3>CHELAV</h3><span class="aside">ചെലവ് · your money, your clarity</span><span class="one">Bank statements in, a clear picture of your money out.</span></span><span class="tags">next.js · supabase</span><span class="pm" aria-hidden="true">+</span></summary>
           <div class="body"><p>Upload bank statements as PDF, XLSX or CSV. CHELAV sorts transactions into categories, stops duplicate imports, reconciles balances against the statement and tracks transfers between accounts without counting them twice.</p><p>It's a mobile-first PWA built with Next.js, TypeScript, Tailwind CSS and Supabase.</p><p class="lk"><a href="chelav.html">case study →</a><a href="https://chelav-omega.vercel.app/" target="_blank" rel="noopener">live ↗</a><a href="https://github.com/loki-369/CHELAV" target="_blank" rel="noopener">code ↗</a></p></div></details>
       </div>
+      </div>
+      <aside class="curator" aria-label="Ishal, your guide to the projects">
+        <p class="bubble note-down" id="curator-say" data-bubble="work"><span class="say">Pick one. I'll tell you about it.</span></p>
+        <figure class="char" data-cast="work" data-home="three-quarter"><button class="char-btn" type="button" aria-label="Ask Ishal about his projects"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/three-quarter.webp" srcset="assets/character/three-quarter-sm.webp 179w, assets/character/three-quarter.webp 320w" sizes="150px" width="320" height="1000" loading="lazy" alt=""></span></span></button></figure>
+      </aside>
     </div>
-    <aside class="curator" aria-label="Ishal, your guide to the projects">
-      <p class="bubble tail-down" id="curator-say" data-bubble="work"><span class="say">Pick one. I'll tell you about it.</span></p>
-      <figure class="char" data-cast="work" data-home="three-quarter"><button class="char-btn" type="button" aria-label="Ask Ishal about his projects"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/three-quarter.webp" srcset="assets/character/three-quarter-sm.webp 179w, assets/character/three-quarter.webp 320w" sizes="150px" width="320" height="1000" loading="lazy" alt=""></span></span></button></figure>
-    </aside>
   </div>
 </section>
 
-<!-- side quest: local businesses -->
-<section class="scene tight sidequest" id="local" aria-labelledby="local-title">
-  <div class="wrap">
-    <p class="kicker">Side quest · off the code editor</p>
-    <h2 class="scene-title reveal" id="local-title">Getting local businesses on Google</h2>
-    <p class="lead reveal">Not everything I do is code. I've set up Google Business Profiles for local preschools, then got them verified, and I still look after them: photos, hours, posts and replies to reviews.</p>
+<!-- field work: local businesses -->
+<section class="scene fieldwork" id="local" aria-labelledby="local-title">
+  <div class="wrap fieldwork-grid">
+    <header>
+      <p class="kicker mono">Field work · off the code editor</p>
+      <h2 class="title reveal" id="local-title">Getting local businesses on Google</h2>
+      <p class="lead reveal">Not everything I do is code. I've set up Google Business Profiles for local preschools, then got them verified, and I still look after them: photos, hours, posts and replies to reviews.</p>
+      <p class="gbnote">If you run a small business and people can't find you on Google Maps, I can help set that up.</p>
+    </header>
     <div class="gb">
       <article class="biz reveal"><span class="ok">verified ✓</span>
         <h3>Nestlings Kidz Daycare &amp; Pre-School</h3>
@@ -202,16 +235,17 @@
         <p>A newer listing. I set it up, got it verified and handle the reviews and updates.</p>
         <p class="lk"><a href="https://www.google.com/maps/search/?api=1&amp;query=Nido+Bloom+Kids+Puthanathani" target="_blank" rel="noopener">see it on google maps ↗</a></p></article>
     </div>
-    <p class="gbnote">If you run a small business and people can't find you on Google Maps, I can help set that up.</p>
   </div>
 </section>
 
-<!-- 05 · the journey -->
-<section class="scene journey" id="journey" aria-labelledby="journey-title">
+<!-- v · journey: the trail -->
+<section class="scene trail" id="journey" aria-labelledby="journey-title">
   <div class="wrap">
-    <p class="kicker">Chapter five · the journey</p>
-    <h2 class="scene-title reveal" id="journey-title">How I got here.</h2>
-    <p class="lead reveal">College, clubs, and building for people who trusted me with it.</p>
+    <header class="trail-head">
+      <p class="kicker mono">v · Journey</p>
+      <h2 class="title reveal" id="journey-title">How I got here.</h2>
+      <p class="lead reveal">College, clubs, and building for people who trusted me with it.</p>
+    </header>
     <div class="road">
       <ol class="path" id="path">
         <li class="fill" aria-hidden="true"></li>
@@ -227,31 +261,31 @@
         <li class="stop"><span class="pin" aria-hidden="true"></span><h3>Looking for developer work</h3><p>And happy to pick up small projects that have a real problem behind them.</p><a class="tl" href="#contact">say hi ↓</a></li>
       </ol>
       <div class="walker reveal">
-        <p class="bubble tail-down gone" data-bubble="journey"><span class="say"></span></p>
+        <p class="bubble note-down gone" data-bubble="journey"><span class="say"></span></p>
         <figure class="char" data-cast="journey" data-home="three-quarter-back"><button class="char-btn" type="button" aria-label="Ask Ishal about his journey"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/three-quarter-back.webp" srcset="assets/character/three-quarter-back-sm.webp 177w, assets/character/three-quarter-back.webp 316w" sizes="170px" width="316" height="1000" loading="lazy" alt=""></span></span></button></figure>
-        <span class="cap" aria-hidden="true">fig. 4 · on the way</span>
+        <span class="fig mono" aria-hidden="true">fig. 4 — on the way</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 06 · the creative workshop -->
-<section class="scene workshop" id="workshop" aria-labelledby="ws-title">
+<!-- vi · method: the workshop -->
+<section class="scene method" id="workshop" aria-labelledby="ws-title">
   <div class="wrap">
     <div class="studio">
-      <div>
-        <p class="kicker">Chapter six · the workshop</p>
-        <h2 class="scene-title reveal" id="ws-title">How things get made here.</h2>
+      <header>
+        <p class="kicker mono">Method · the workshop</p>
+        <h2 class="title reveal" id="ws-title">How things get made here.</h2>
         <p class="lead reveal">No grand method. Just the same loop, every time.</p>
-      </div>
+      </header>
       <div class="desk-scene reveal">
         <div class="board">
           <figure class="snap"><img src="assets/img/me.webp" width="756" height="744" loading="lazy" alt="Portrait of Ishal in a dark blazer" style="object-position:40% 30%"><figcaption>me</figcaption></figure>
           <figure class="snap"><img src="assets/img/presenting.webp" width="820" height="1093" loading="lazy" alt="Ishal presenting next to a screen" style="object-position:50% 28%"><figcaption>presenting</figcaption></figure>
           <figure class="snap"><img src="assets/img/at-the-desk.webp" width="820" height="1093" loading="lazy" alt="Ishal working at a laptop with code on a screen behind him" style="object-position:50% 45%"><figcaption>at the desk</figcaption></figure>
         </div>
-        <p class="bubble tail-down gone ws-bubble" data-bubble="workshop"><span class="say"></span></p>
-        <p class="desk-note voice" aria-hidden="true">no template,<br>written by hand</p>
+        <p class="bubble note-down gone ws-bubble" data-bubble="workshop"><span class="say"></span></p>
+        <p class="desk-note" aria-hidden="true">no template,<br>written by hand</p>
         <svg class="desk" viewBox="0 0 440 300" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M10 214h420M34 214v84M406 214v84M34 246h372"/>
@@ -277,21 +311,24 @@
       <li><i>04</i><b>Build</b><span>Ship something that actually works.</span></li>
       <li><i>05</i><b>Improve</b><span>Watch real people use it, then make it better.</span></li>
     </ol>
-    <dl class="uses reveal">
+    <div class="tools">
+      <h3 class="index-title mono">Tools I reach for</h3>
+      <dl class="uses reveal">
       <div><dt>web</dt><dd>HTML, CSS, JavaScript, React, responsive layouts, accessibility</dd></div>
       <div><dt>backend</dt><dd>Node.js, APIs, databases, authentication</dd></div>
       <div><dt>mobile</dt><dd>Flutter, Kotlin, React Native, Room, Firestore</dd></div>
       <div><dt>also</dt><dd>debugging, performance and getting things deployed</dd></div>
     </dl>
-    <p class="enjoy reveal">What I enjoy most: frontend development, backend fundamentals, AI-assisted development, mobile apps and creative web experiences.</p>
+      <p class="enjoy reveal">What I enjoy most: frontend development, backend fundamentals, AI-assisted development, mobile apps and creative web experiences.</p>
+    </div>
   </div>
 </section>
 
-<!-- 07 · farewell -->
-<section class="scene farewell" id="contact" aria-labelledby="ct-title">
+<!-- vii · contact: a letter -->
+<section class="scene letter" id="contact" aria-labelledby="ct-title">
   <div class="wrap">
-    <p class="kicker">Chapter seven · say hi</p>
-    <h2 class="scene-title reveal" id="ct-title">Have something interesting in mind?</h2>
+    <p class="kicker mono">vi · Contact</p>
+    <h2 class="title reveal" id="ct-title">Have something interesting in mind?</h2>
     <div class="bye">
       <div>
         <p class="lead reveal">Let's explore it, build it or simply have a conversation. Have a role, an idea or something that needs building? A call or a LinkedIn message is the quickest way to reach me.</p>
@@ -303,11 +340,11 @@
         </ul>
       </div>
       <div class="waver reveal">
-        <p class="bubble tail-right" data-bubble="contact"><span class="say">Thanks for walking around with me. See you soon!</span></p>
+        <p class="bubble note-left" data-bubble="contact"><span class="say">Thanks for walking around with me. See you soon!</span></p>
         <figure class="char" data-cast="contact" data-home="front"><button class="char-btn" type="button" aria-label="Say hi to Ishal"><span class="char-body"><span class="char-breath"><img class="pose" src="assets/character/front.webp" srcset="assets/character/front-sm.webp 193w, assets/character/front.webp 345w" sizes="(max-width:820px) 104px, 170px" width="345" height="1000" loading="lazy" alt="Ishal saying goodbye."></span></span></button></figure>
       </div>
     </div>
-    <div class="offwalk reveal" aria-hidden="true"><img src="assets/character/back-sm.webp" width="193" height="560" loading="lazy" alt=""><p>…and off he goes. Keep scrolling.</p></div>
+    <div class="offwalk reveal" aria-hidden="true"><img src="assets/character/back-sm.webp" width="193" height="560" loading="lazy" alt=""><p class="mono">…and off he goes. Keep scrolling.</p></div>
   </div>
 </section>
 </main>
@@ -316,8 +353,7 @@
   <div class="tx"><span class="lb">you scrolled all the way down.</span><h2>Are you lost?</h2>
   <p class="sb">That's okay, everyone gets lost sometimes, even in a forest. Everything useful is just one click back up.</p>
   <div class="acts"><a class="btn" href="#top" data-top>take me back up ↑</a><a class="btn o" href="#contact">or say hi</a></div>
-  <p class="copy">© 2026 Ishal Ahammed · hand-coded in plain HTML, CSS &amp; JS · last updated December 2026</p></div></div>
-
+  <p class="copy">© 2026 Ishal Ahammed · hand-coded in plain HTML, CSS &amp; JS · last updated December 2026 · set in Newsreader &amp; IBM Plex Mono</p></div></div>
 
 <div class="dock" id="dock">
   <section class="panel" id="guide-panel" role="dialog" aria-modal="false" aria-labelledby="gp-title" hidden>
@@ -336,6 +372,7 @@
   <button class="dock-btn" id="dock-btn" type="button" aria-expanded="false" aria-controls="guide-panel"><img src="assets/character/head.webp" width="48" height="48" alt=""><span class="dock-label">Guide me</span></button>
 </div>
 <p class="sr-only" id="cast-live" aria-live="polite"></p>
+
 <a class="up" id="top-btn" href="#top" data-top aria-label="Back to top"><svg viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="20"/><circle id="ring" cx="22" cy="22" r="20" pathLength="100"/><path d="M22 29V15M15 21l7-7 7 7"/></svg></a>
 
 <script src="assets/site.js" defer></script>
