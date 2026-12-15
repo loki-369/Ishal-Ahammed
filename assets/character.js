@@ -5,10 +5,12 @@
 //   button.char-btn  → scroll lean        (html.cast-scroll-up / -down)
 //   span.char-body   → behaviour state    (data-state="greeting|excited|curious|thinking|celebrating|goodbye")
 //   span.char-breath → idle breathing     (CSS loop, off with reduced motion)
-//   img.pose         → which drawing is shown (pose swap)
+//   img.pose         → resting pose (live figures) or which drawing is shown (pose swap, journey only)
+//   canvas.clip-cv   → gesture clips (live figures; played by assets/clips.js, one at a time page-wide)
 //
-// Honest limits: the artwork is five flat drawings, so he can turn (pose swap), lean, bob and hop,
-// but he can't wave, point, sit or walk. Those need the extra drawings listed in assets/character/README.md.
+// Live figures (.char.live) are the animated, waist-up character cut from the video. Their gestures are
+// exactly the ones in the footage: wave, thumbs up, point + wink, clap. The journey still uses the flat
+// back/three-quarter-back drawings, because the video has no back view and no walk.
 (() => {
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -35,22 +37,28 @@ const LINES={
   hero:{first:["Hey! Glad you made it.","Take a look around. There's a bit of me in everything here."],
         again:["Welcome back! Good to see you again."],
         rest:"Hey, I'm Ishal. Come, let me show you around.",
-        click:["Need a hand exploring?","Curious about what I build?","There's more to see below.","Go on, explore!"]},
+        click:["Want to see what I've been building?","There's more to explore.","Curious about this project?","Take your time.","Let's make something interesting."]},
   about:{enter:"Here's the short version of me.",end:"Well, that's a little about the person behind all this.",
         click:["Four questions, four honest answers.","Want to know what I'm into? That's the next chapter."]},
   interests:{click:["Pick something off the shelf.","Each one is a little bit of me. Go on."]},
   work:{enter:"Pick one. I'll tell you about it.",
         click:["Here's something I built to solve a real problem.","Try the filters: web, mobile or ai.","Press R to shuffle them, or E to open them all."],
         open:["Here's something I've been working on.","Good pick. Have a look around.","The links are right there if you want to try it."],
-        special:{"INSIGHT International Conference":"Three editions, one continuous collaboration.","CHELAV":"This one started with a personal problem."}},
+        special:{"INSIGHT International Conference":"Three editions. One continuing journey.","CHELAV":"This one started with a personal problem."}},
   journey:{enter:"This is how I got here.",end:"And that's where I am now.",
         click:["Walk with me. It isn't far.","Keep scrolling. The path keeps going."]},
   workshop:{enter:"This is where things get made.",
         click:["Explore, understand, experiment, build, improve. Then again.","Those photos on the board are real, by the way."]},
   contact:{enter:["Got something interesting in mind?","Let's make something happen."],
+        bye:"Thanks for exploring my little world. See you around!",
         click:["Email, call or LinkedIn. Whatever's easiest.","Don't be shy. Say hi."]},
   idle:["Still exploring?","Take your time. I'll be here."]
 };
+// which gesture goes with which line (only gestures that exist in the video)
+const LINE_CLIP={"Want to see what I've been building?":'point',"There's more to explore.":'thumbs',"Curious about this project?":'point',"Take your time.":'thumbs',"Let's make something interesting.":'clap'};
+const CLICK_CLIPS=['thumbs','point','clap'];
+const PRIO={ambient:1,scene:2,user:3};
+const clips=window.ishalClips;
 
 /* ---------- one character ---------- */
 class Cast{
@@ -60,17 +68,18 @@ class Cast{
     this.bubble=$(`[data-bubble="${this.name}"]`);this.say$=this.bubble&&$('.say',this.bubble);
     this.state='idle';this.prio=0;this.tState=0;this.tSay=0;this.tSeq=[];this.clickAt=0;this.clickN=0;this.visible=false;this.ratio=0;this.entered=false;
     this.body.dataset.state='idle';
+    this.live=fig.classList.contains('live')&&!!clips&&clips.has(this.name);
   }
+  // a real gesture from the video (live figures only). Resolves with the clip's end status.
+  gesture(name,prio=PRIO.scene){return this.live?clips.play(this.name,name,{prio}):Promise.resolve('skipped')}
   setPose(p){
-    if(!POSES[p]||p===this.pose)return;
-    this.pose=p;
-    const token=(this._poseToken=(this._poseToken||0)+1);
-    const img=this.img,set=srcset(p);
-    const swap=()=>{if(token!==this._poseToken)return;img.srcset=set;img.src=`assets/character/${p}.webp`;img.classList.remove('pose-out')};
+    if(this.live)return;                       // one view only: the video never turns round
+    if(!POSES[p]||p===this.pose)return;this.pose=p;const img=this.img,set=srcset(p);
+    const swap=()=>{img.srcset=set;img.src=`assets/character/${p}.webp`;img.classList.remove('pose-out')};
     if(calm()){swap();return}
     img.classList.add('pose-out');
     const pre=new Image();pre.sizes=img.sizes;pre.srcset=set;
-    const go=()=>{if(token===this._poseToken)setTimeout(swap,T.short*0.6)};
+    const go=()=>setTimeout(swap,T.short*0.6);
     (pre.decode?pre.decode():Promise.resolve()).then(go,go);
   }
   // state machine: a higher-priority state can interrupt a lower one, never the other way round
@@ -101,8 +110,10 @@ class Cast{
   }
   click(){
     const now=Date.now();if(now-this.clickAt<T.cooldown)return;this.clickAt=now;
-    const set=(LINES[this.name]||{}).click||LINES.hero.click,line=set[this.clickN++%set.length];
-    this.play(this.clickN%3===0?'celebrating':'excited',{prio:3,dur:T.react});
+    this.tSeq.forEach(clearTimeout);this.tSeq=[];          // what you clicked wins over a running intro
+    const set=(LINES[this.name]||{}).click||LINES.hero.click,n=this.clickN++,line=set[n%set.length];
+    this.play(n%3===2?'celebrating':'excited',{prio:3,dur:T.react});
+    this.gesture(LINE_CLIP[line]||CLICK_CLIPS[n%CLICK_CLIPS.length],PRIO.user);
     this.say(line,{ttl:T.line,announce:true,action:true});
   }
 }
@@ -134,7 +145,7 @@ if(hero){
     hero.fig.classList.add('arrive');
     const lines=returning?LINES.hero.again.concat(LINES.hero.first.slice(1)):LINES.hero.first;
     hero.bubble.classList.add('gone');
-    setTimeout(()=>{hero.play('greeting',{prio:2,dur:1500});hero.sequence(lines,{gap:2800,then:()=>hero.say(LINES.hero.rest,{ttl:7000})})},calm()?0:850);
+    setTimeout(()=>{hero.play('greeting',{prio:2,dur:1500});hero.gesture('wave');hero.sequence(lines,{gap:2800,then:()=>hero.say(LINES.hero.rest,{ttl:7000})})},calm()?0:850);
   }else{hero.say(LINES.hero.rest,{ttl:6000})}
 }
 
@@ -155,14 +166,15 @@ function onEnter(c){
     case 'work':c.play('curious',{prio:2,dur:1400});break;
     case 'journey':c.say(L.enter);c.play('curious',{prio:2,dur:1200});break;
     case 'workshop':c.say(L.enter,{ttl:6500});c.play('thinking',{prio:2,dur:1400});break;
-    case 'contact':c.play('greeting',{prio:2,dur:1500});c.sequence(L.enter,{gap:3000});break;
+    case 'contact':c.play('greeting',{prio:2,dur:1500});c.gesture('point');c.sequence(L.enter,{gap:3000});break;
   }
-  ['three-quarter','side','three-quarter-back','back','front'].forEach(warm);
+  if(c.live&&c.name!=='hero')clips.prefetch(c.name==='contact'?['point','wave']:['thumbs']);
+  if(c.name==='journey')['three-quarter-back','back','front'].forEach(warm);
 }
 
 /* about: when the last answer is read, he sums it up */
 const lastTalk=$$('.talk li').pop(),about=by('about');
-if(lastTalk&&about){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){about.say(LINES.about.end);about.play('thinking',{prio:2,dur:1600});o.disconnect()}},{threshold:1}).observe(lastTalk)}
+if(lastTalk&&about){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){about.say(LINES.about.end);about.play('thinking',{prio:2,dur:1600});about.gesture('point');o.disconnect()}},{threshold:1}).observe(lastTalk)}
 
 /* journey: he walks away from you along the path, then turns round at "now" */
 const journey=by('journey'),stops=$$('.stop');
@@ -183,19 +195,21 @@ document.addEventListener('ishal:interest',e=>{
   if(!interests)return;const d=e.detail;
   interests.say('',{html:'<b>'+esc(d.title)+'</b>'+esc(d.say),announce:d.how==='click'});
   if(d.how!=='focus')interests.play('excited',{prio:2,dur:T.react});
+  if(d.how==='click')interests.gesture('thumbs');
 });
 let openN=0;
 document.addEventListener('ishal:project',e=>{
   const d=e.detail,L=LINES.work,special=L.special[d.name];
   const msg=special||(d.aside&&openN%2===1?d.aside.replace('← ','')+'.':L.open[openN%L.open.length]);openN++;
-  if(work){work.say('',{html:'<b>'+esc(d.name)+'</b> '+esc(msg)});work.play(special?'celebrating':'excited',{prio:2,dur:T.react})}
+  if(work){work.say('',{html:'<b>'+esc(d.name)+'</b> '+esc(msg)});work.play(special?'celebrating':'excited',{prio:2,dur:T.react});
+    work.gesture(d.name==='CHELAV'?'point':special?'clap':'thumbs')}
   // on small screens he speaks from inside the opened project
   let g=$('.gnote',d.el);if(!g){g=document.createElement('p');g.className='gnote';g.setAttribute('aria-hidden','true');$('.body',d.el).prepend(g)}
-  g.innerHTML='<img src="assets/character/head.webp" width="34" height="34" alt="">'+esc(msg);
+  g.innerHTML='<img src="assets/character/anim/head-live.webp" width="34" height="34" alt="">'+esc(msg);
 });
 document.addEventListener('ishal:filter',e=>{if(!work)return;const k=e.detail.k;work.say('',{html:k==='all'?'Everything, then. Take your time.':'Only the <b>'+esc(k)+'</b> ones. Good choice.'});work.play('curious',{prio:1,dur:T.react,pose:'front'})});
-document.addEventListener('ishal:shuffle',()=>{if(work){work.say('Shuffled! A different order every visit.');work.play('celebrating',{prio:2,dur:T.react})}});
-document.addEventListener('ishal:openall',e=>{if(work){work.say(e.detail.open?'All of them at once? Bold.':'Tidied up.');work.play('excited',{prio:1,dur:T.react})}});
+document.addEventListener('ishal:shuffle',()=>{if(work){work.say('Shuffled! A different order every visit.');work.play('celebrating',{prio:2,dur:T.react});work.gesture('clap')}});
+document.addEventListener('ishal:openall',e=>{if(work){work.say(e.detail.open?'All of them at once? Bold.':'Tidied up.');work.play('excited',{prio:1,dur:T.react});if(e.detail.open)work.gesture('thumbs')}});
 
 /* INSIGHT card: he notices it (hover/focus), at most once every few seconds */
 const fx=$('.fx');let fxAt=0;
@@ -210,12 +224,12 @@ let px=-1,py=-1,pRaf=0;
 function look(){
   pRaf=0;
   casts.forEach(c=>{
-    if(!c.visible||c.state!=='idle'||c.name==='journey'||c.name==='interests'||c.name==='hero')return;
+    if(!c.visible||c.state!=='idle'||c.name==='journey'||c.name==='hero')return;
     const r=c.btn.getBoundingClientRect(),cx=r.left+r.width/2,dx=px-cx,near=Math.abs(dx)<r.width*1.1&&py>r.top-60&&py<r.bottom+40;
     let want=c.home;
     if(c.home==='front'&&dx<-r.width*2.2)want='three-quarter';               // you're over the content on his left: he looks there
     if(c.home==='three-quarter'&&dx>r.width*1.2)want='front';              // you're on his right: he turns to face you
-    if(want!==c.pose){clearTimeout(c.tLook);c.tLook=setTimeout(()=>{if(c.state==='idle')c.setPose(want)},220)}
+    if(!c.live&&want!==c.pose){clearTimeout(c.tLook);c.tLook=setTimeout(()=>{if(c.state==='idle')c.setPose(want)},220)}
     c.btn.classList.toggle('near',near);
   });
 }
@@ -300,38 +314,39 @@ new IntersectionObserver(es=>{heroOut=!es[0].isIntersecting;if(!heroOut)panel.cl
 new IntersectionObserver(es=>{endIn=es[0].isIntersecting&&es[0].intersectionRatio>.25;if(endIn)panel.close(false);syncDock()},{threshold:[0,.25,.5]}).observe(endEl);
 new MutationObserver(syncDock).observe(nav,{attributes:true,attributeFilter:['class']});
 
-/* ---------- the cover: turn him around through the five views of the model sheet ---------- */
-const ctl=$$('.turn-ctl button'),order=ctl.map(b=>b.dataset.pose),stage=$('#turn-stage');
-const TURN_LINES={'three-quarter':"Three-quarter. My explaining angle.",side:"Side profile. The hair does that on its own.",'three-quarter-back':"Almost round…",back:"That's the back. Come round the front, there's more to see."};
-let turnSaid={},tBack=0,lastTurn='front',manualPose=false;
-function turnTo(p,{speak=true,manual=false}={}){
-  if(!hero||!POSES[p])return;
-  if(manual)manualPose=true;
-  lastTurn=p;hero.home=p;hero.setPose(p);
-  ctl.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose===p)));
-  if(speak&&TURN_LINES[p]&&!turnSaid[p]){turnSaid[p]=1;hero.say(TURN_LINES[p],{ttl:3800})}
+/* ---------- the cover: ask him for one of his four gestures ---------- */
+const ctl=$$('.turn-ctl button[data-clip]');
+const CTL_LINES={wave:"Hey! Glad you made it.",thumbs:"There's more to explore.",point:"Want to see what I've been building?",clap:"Let's make something interesting."};
+function ask(b){
+  if(!hero)return;const k=b.dataset.clip;
+  ctl.forEach(x=>x.classList.toggle('on',x===b));
+  hero.play(k==='wave'?'greeting':'excited',{prio:3,dur:T.react});
+  hero.say(CTL_LINES[k],{ttl:4200,announce:true});
+  hero.gesture(k,PRIO.user);
 }
 ctl.forEach((b,i)=>{
-  b.addEventListener('click',()=>turnTo(b.dataset.pose,{manual:true}));
+  b.addEventListener('click',()=>ask(b));
   b.addEventListener('keydown',e=>{
     const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
-    const n=ctl[(i+d+ctl.length)%ctl.length];n.focus();turnTo(n.dataset.pose,{manual:true})});
+    ctl[(i+d+ctl.length)%ctl.length].focus()});
 });
-if(stage&&hero){
-  // desktop: moving directly across the character turns him; clicking buttons locks the chosen view until you scrub him again
-  let tr=0;
-  hero.btn.addEventListener('pointermove',e=>{
-    if(!fine()||e.pointerType!=='mouse'||tr)return;
-    manualPose=false;
-    tr=requestAnimationFrame(()=>{tr=0;const r=hero.btn.getBoundingClientRect(),w=r.width*2.2,x=(e.clientX-(r.left+r.width/2-w/2))/w;
-      if(x<0||x>1)return;clearTimeout(tBack);turnTo(order[Math.min(order.length-1,Math.floor(x*order.length))],{speak:false})});
-  });
-  hero.btn.addEventListener('pointerleave',()=>{if(manualPose)return;clearTimeout(tBack);tBack=setTimeout(()=>{if(!manualPose)turnTo('front',{speak:false})},900)});
-  // touch: swipe across him
-  let sx=null;
-  hero.btn.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-  hero.btn.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<40)return;
-    const i=order.indexOf(lastTurn),n=order[(i+(dx<0?1:-1)+order.length)%order.length];turnTo(n,{manual:true})},{passive:true});
+// any clip ending on the cover clears the highlight
+document.addEventListener('ishal:clip',e=>{if(e.detail.cast==='hero'&&e.detail.status!=='skipped')ctl.forEach(x=>x.classList.remove('on'))});
+
+/* ---------- goodbye: as he heads off towards the forest, the contact figure waves ---------- */
+const contact=by('contact'),off=$('.offwalk');
+if(contact&&off){
+  let said=false;
+  const onScreen=el=>{const r=el.getBoundingClientRect();return r.bottom>40&&r.top<innerHeight-40};
+  const bye=()=>{if(said||!onScreen(off)||!onScreen(contact.fig))return;said=true;
+    contact.tSeq.forEach(clearTimeout);contact.tSeq=[];
+    contact.say(LINES.contact.bye,{announce:true});contact.play('goodbye',{prio:2,dur:1500});
+    // the figure's own visibility observer may not have reported yet, so give it a frame
+    const wave=()=>contact.gesture('wave',PRIO.scene);
+    // let a gesture that's already playing finish first; never cut him off mid-point
+    if(contact.fig.dataset.clip)contact.fig.addEventListener('ishal:clip',()=>requestAnimationFrame(wave),{once:true});else requestAnimationFrame(wave)};
+  // checked on scroll (not only on threshold crossings) so it can't be missed
+  let tb=0;addEventListener('scroll',()=>{if(said||tb)return;tb=setTimeout(()=>{tb=0;bye()},180)},{passive:true});
 }
 
 /* ---------- small extras ---------- */
